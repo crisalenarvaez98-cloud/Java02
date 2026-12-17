@@ -1,0 +1,4 @@
+0000000001;Carlos Mendoza;Salsa
+0000000002;Andrea Morales;Bachata
+0000000003;Luis Herrera;Hip Hop
+0000000004;Daniela Castro;Danza contemporanea
