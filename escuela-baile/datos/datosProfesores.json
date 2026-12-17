@@ -1,0 +1,22 @@
+[
+    {
+        "cedula": "0000000001",
+        "nombre": "Carlos Mendoza",
+        "especialidad": "Salsa"
+    },
+    {
+        "cedula": "0000000002",
+        "nombre": "Andrea Morales",
+        "especialidad": "Bachata"
+    },
+    {
+        "cedula": "0000000003",
+        "nombre": "Luis Herrera",
+        "especialidad": "Hip Hop"
+    },
+    {
+        "cedula": "0000000004",
+        "nombre": "Daniela Castro",
+        "especialidad": "Danza contemporanea"
+    }
+]

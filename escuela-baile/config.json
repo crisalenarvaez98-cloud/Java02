@@ -1,0 +1,8 @@
+{
+    "tipoArchivo": "JSON",
+    "tipoSalida": "Ventana",
+    "archivoEstudiantesTXT": "datos/datosEstudiantes.txt",
+    "archivoProfesoresTXT": "datos/datosProfesores.txt",
+    "archivoEstudiantesJSON": "datos/datosEstudiantes.json",
+    "archivoProfesoresJSON": "datos/datosProfesores.json"
+}

@@ -1,0 +1,32 @@
+[
+    {
+        "cedula": "1712345678",
+        "nombre": "Juan Perez",
+        "edad": 20,
+        "peso": 68.5
+    },
+    {
+        "cedula": "1723456789",
+        "nombre": "Sofia Lopez",
+        "edad": 19,
+        "peso": 57.2
+    },
+    {
+        "cedula": "1734567890",
+        "nombre": "Mateo Garcia",
+        "edad": 22,
+        "peso": 72.8
+    },
+    {
+        "cedula": "1745678901",
+        "nombre": "Valentina Torres",
+        "edad": 21,
+        "peso": 59.6
+    },
+    {
+        "cedula": "1756789012",
+        "nombre": "Daniel Ruiz",
+        "edad": 23,
+        "peso": 74.3
+    }
+]

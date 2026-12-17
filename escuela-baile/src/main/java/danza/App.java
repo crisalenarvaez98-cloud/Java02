@@ -1,45 +1,91 @@
 package danza;
 
-import danza.dominio.Estudiante;
-import danza.dominio.Profesor;
-import danza.infraestructura.EstudianteRepositorioTXT;
-import danza.infraestructura.ProfesorRepositorioTXT;
-import danza.presentacion.EstudianteVentana;
-import danza.presentacion.ProfesorVentana;
-import javax.swing.SwingUtilities;
+import danza.dominio.*;
+import danza.infraestructura.*;
+import danza.presentacion.*;
 import java.util.List;
+import javax.swing.SwingUtilities;
 
 public class App {
+
     public static void main(String[] args) {
 
-        // Repositorios TXT
-        EstudianteRepositorioTXT repoEstudiantes =
-            new EstudianteRepositorioTXT("datos/datosEstudiantes.txt");
+        Configuracion config = new Configuracion();
 
-        ProfesorRepositorioTXT repoProfesores =
-            new ProfesorRepositorioTXT("datos/datosProfesores.txt");
+        List<Estudiante> listaEstudiantes;
+        List<Profesor> listaProfesores;
 
-        // Cargar los registros
-        List<Estudiante> listaEstudiantes = repoEstudiantes.getAll();
-        List<Profesor> listaProfesores = repoProfesores.getAll();
+        // Seleccion del tipo de archivo
+        switch (config.getTipoArchivo()) {
 
-        // Interfaces graficas
-        SwingUtilities.invokeLater(() -> {
+            case "TXT" -> {
 
-            EstudianteVentana ventanaEstudiantes =
-                new EstudianteVentana(listaEstudiantes);
+                EstudianteRepositorioTXT repoEstudiantes =
+                    new EstudianteRepositorioTXT(config.getArchivoEstudiantesTXT());
 
-            ventanaEstudiantes.setVisible(true);
+                ProfesorRepositorioTXT repoProfesores =
+                    new ProfesorRepositorioTXT(config.getArchivoProfesoresTXT());
 
-            ProfesorVentana ventanaProfesores =
-                new ProfesorVentana(listaProfesores);
+                listaEstudiantes = repoEstudiantes.getAll();
+                listaProfesores = repoProfesores.getAll();
+            }
 
-            ventanaProfesores.setLocation(
-                ventanaEstudiantes.getX() + 50,
-                ventanaEstudiantes.getY() + 80
-            );
+            case "JSON" -> {
 
-            ventanaProfesores.setVisible(true);
-        });
+                EstudianteRepositorioJSON repoEstudiantes =
+                    new EstudianteRepositorioJSON(config.getArchivoEstudiantesJSON());
+
+                ProfesorRepositorioJSON repoProfesores =
+                    new ProfesorRepositorioJSON(config.getArchivoProfesoresJSON());
+
+                listaEstudiantes = repoEstudiantes.getAll();
+                listaProfesores = repoProfesores.getAll();
+            }
+
+            default -> {
+                throw new RuntimeException("Tipo de archivo no contemplado");
+            }
+        }
+
+        // Seleccion del tipo de salida
+        switch (config.getTipoSalida()) {
+
+            case "Consola" -> {
+
+                EstudianteConsola estudianteConsola =
+                    new EstudianteConsola();
+
+                ProfesorConsola profesorConsola =
+                    new ProfesorConsola();
+
+                estudianteConsola.show(listaEstudiantes);
+                profesorConsola.show(listaProfesores);
+            }
+
+            case "Ventana" -> {
+
+                SwingUtilities.invokeLater(() -> {
+
+                    EstudianteVentana ventanaEstudiantes =
+                        new EstudianteVentana(listaEstudiantes);
+
+                    ventanaEstudiantes.setVisible(true);
+
+                    ProfesorVentana ventanaProfesores =
+                        new ProfesorVentana(listaProfesores);
+
+                    ventanaProfesores.setLocation(
+                        ventanaEstudiantes.getX() + 50,
+                        ventanaEstudiantes.getY() + 80
+                    );
+
+                    ventanaProfesores.setVisible(true);
+                });
+            }
+
+            default -> {
+                throw new RuntimeException("Tipo de salida no contemplado");
+            }
+        }
     }
 }
